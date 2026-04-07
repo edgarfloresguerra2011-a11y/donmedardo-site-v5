@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedicatoria Personalizada — Don Medardo y Sus Players</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+  <a href="index.html" class="nav-logo-wrapper"><img src="logo.png" alt="Don Medardo y Sus Players" class="nav-logo-img"></a>
+  <button class="nav-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="eventos.html">Eventos</a></li>
+    <li><a href="tienda.html">Tienda</a></li>    <li><a href="ai-dedicatorias.html" class="active">Dedicatorias</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="galeria.html">Galería</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <a href="contacto.html" class="nav-btn">Contratar</a>
+</nav>
+
+    <div class="page">
+        <div class="page-hero">
+            <div class="page-eyebrow">Experiencia Exclusiva</div>
+            <h1 class="page-title">Dedicatoria <span>Personalizada</span></h1>
+        </div>
+
+        <section class="section">
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="s-eyebrow">Sorprende a alguien</div>
+                    <h2 class="s-title">Voces de <span>Don Medardo y Sus Players</span></h2>
+                    <p class="contact-desc">Utilizamos tecnología de Inteligencia Artificial para clonar las voces icónicas de Don Medardo y Sus Players. ¡Regala una nota de voz personalizada para cumpleaños, bodas o cualquier ocasión especial!</p>
+                    
+                    <div class="glass ia-how-box">
+                        <h4>¿Cómo funciona?</h4>
+                        <ul>
+                            <li>✅ Describe el motivo y el nombre.</li>
+                            <li>✅ Nuestra IA genera el libreto y el audio con las voces oficiales.</li>
+                            <li>✅ Recíbelo en tu WhatsApp en menos de 24h.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="contact-form glass">
+                    <div class="form-group">
+                        <label>Nombre del Homenajeado</label>
+                        <input type="text" id="ia-name" placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label>Motivo del Saludo</label>
+                        <select id="ia-reason" title="Selecciona el motivo del saludo">
+                            <option value="Cumpleaños">Cumpleaños 🎂</option>
+                            <option value="Boda">Boda 💍</option>
+                            <option value="Aniversario">Aniversario ❤️</option>
+                            <option value="Dedicatoria">Dedicatoria Especial 🌟</option>
+                            <option value="Ocasión Especial">Ocasión Especial 🎉</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Detalles para el mensaje (Nombres, apodos, anécdotas)</label>
+                        <textarea id="ia-details" placeholder="Dinos qué quieres que digan las voces icónicas..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Elige tu Plan de Voz</label>
+                        <div class="plans-container">
+                            <div class="plan-card active" onclick="selectPlan(this, 5.99, 'Básico (15s, 1 voz)')">
+                                <div class="plan-time">15 Seg.</div>
+                                <div class="plan-price">$5.99</div>
+                                <div class="plan-desc">1 Voz icónica</div>
+                            </div>
+                            <div class="plan-card" onclick="selectPlan(this, 9.99, 'Estándar (30s, 1 voz)')">
+                                <div class="plan-time">30 Seg.</div>
+                                <div class="plan-price">$9.99</div>
+                                <div class="plan-desc">1 Voz icónica</div>
+                            </div>
+                            <div class="plan-card" onclick="selectPlan(this, 19.99, 'Full (+60s, Mix voces)')">
+                                <div class="plan-time">60+ Seg.</div>
+                                <div class="plan-price">$19.99</div>
+                                <div class="plan-desc">Mix de Voces</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" id="selected-price" value="5.99">
+                    <input type="hidden" id="selected-plan-name" value="Básico (15s, 1 voz)">
+
+                    <button onclick="orderIaAudio()" class="btn-gold btn-full mt-1">Agregar al Carrito VIP</button>
+                </div>
+            </div>
+        </section>
+
+  <footer>
+    <div class="foot-container">
+      <div class="foot-col">
+        <img src="logo.png" alt="Don Medardo y Sus Players" class="foot-logo">
+        <p class="foot-desc">Llevamos la alegría de la cumbia ecuatoriana al mundo entero. Más de 50 años de tradición musical, fusionando la esencia de nuestra tierra con el ritmo inconfundible de Don Medardo Luzuriaga.</p>
+        <div class="foot-social">
+          <a href="https://www.facebook.com/donmedardoysusplayers.ml?locale=es_LA" class="fs-btn" target="_blank" rel="noopener noreferrer">FB</a>
+          <a href="https://instagram.com" class="fs-btn" target="_blank" rel="noopener noreferrer">IG</a>
+          <a href="https://open.spotify.com/artist/3FrdNjfGP8dYVSidGYRFDP" class="fs-btn" target="_blank" rel="noopener noreferrer">SP</a>
+          <a href="https://www.youtube.com/@DonMedardoYsusPlayers" class="fs-btn" target="_blank" rel="noopener noreferrer">YT</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="eventos.html">Próximos Eventos</a></li>
+          <li><a href="tienda.html">Tienda Oficial</a></li>
+          <li><a href="ai-dedicatorias.html">Dedicatorias IA</a></li>
+          <li><a href="blog.html">Blog & Noticias</a></li>
+          <li><a href="galeria.html">Galería Histórica</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Información Legal</h4>
+        <ul class="foot-links">
+          <li><a href="politicas.html#terminos">Términos y Condiciones</a></li>
+          <li><a href="politicas.html#privacidad">Política de Privacidad</a></li>
+          <li><a href="politicas.html#cookies">Política de Cookies</a></li>
+          <li><a href="politicas.html#envios">Políticas de Envío</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contrataciones</h4>
+        <ul class="foot-links">
+          <li><a href="contacto.html">Formulario de Contacto</a></li>
+          <li><a href="mailto:donmedardoysusplayers@hotmail.com">donmedardoysusplayers@hotmail.com</a></li>
+          <li><a href="tel:+593994916816">+593 99 491 6816</a></li>
+          <li><span class="foot-copy-small">Quito, Ecuador</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">© 2026 Don Medardo y Sus Players Provided by AliceLabs LLC</div>
+    </div>
+  </footer>
+    </div>
+
+    <div class="mobile-nav">
+  <a href="index.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <span>Inicio</span>
+  </a>
+  <a href="eventos.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+    <span>Eventos</span>
+  </a>
+  <a href="tienda.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+    <span>Tienda</span>
+  </a>
+  <a href="galeria.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+    <span>Fotos</span>
+  </a>
+  <a href="contacto.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+    <span>Contacto</span>
+  </a>
+</div>
+
+<script src="cart.js"></script>
+    <script>
+        function selectPlan(el, price, name) {
+            document.querySelectorAll('.plan-card').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('selected-price').value = price;
+            document.getElementById('selected-plan-name').value = name;
+        }
+
+        function orderIaAudio() {
+            const name = document.getElementById('ia-name').value;
+            const reason = document.getElementById('ia-reason').value;
+            const details = document.getElementById('ia-details').value;
+            const price = parseFloat(document.getElementById('selected-price').value);
+            const planName = document.getElementById('selected-plan-name').value;
+
+            if(!name) return alert("Por favor ingresa el nombre.");
+            
+            const product = {
+                id: "ia-audio-" + Date.now(),
+                name: `Nota de Voz IA: ${name} - ${planName}`,
+                price: price,
+                variantId: "ia-custom-audio",
+                custom_msg: `${reason}: ${details}`
+            };
+            
+            if(typeof addToCart === 'function') {
+                addToCart(product);
+                window.location.href = 'tienda.html';
+            }
+        }
+    </script>
+</body>
+</html>

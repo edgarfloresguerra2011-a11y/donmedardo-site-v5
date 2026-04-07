@@ -1,0 +1,22 @@
+﻿{
+    "code":  200,
+    "result":  [
+                   {
+                       "id":  427039326,
+                       "external_id":  "69d3fbea3d9526",
+                       "name":  "Unisex Hoodie",
+                       "variants":  6,
+                       "synced":  6,
+                       "thumbnail_url":  "https://files.cdn.printful.com/files/a7b/a7b62e62b98ae6acf9ec005bab4e99d3_preview.png",
+                       "is_ignored":  false
+                   }
+               ],
+    "extra":  [
+
+              ],
+    "paging":  {
+                   "total":  1,
+                   "limit":  20,
+                   "offset":  0
+               }
+}

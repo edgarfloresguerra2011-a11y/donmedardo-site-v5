@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda — Don Medardo y Sus Players</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<!-- Stripe JS en lugar de Snipcart -->
+<script src="https://js.stripe.com/v3/"></script>
+<!-- Lógica Inteligente del Carrito Lateral Propio -->
+<script src="cart.js"></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo-wrapper"><img src="logo.png" alt="Don Medardo y Sus Players" class="nav-logo-img"></a>
+  <button class="nav-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="eventos.html">Eventos</a></li>
+    <li><a href="tienda.html" class="active">Tienda</a></li>
+    <li><a href="ai-dedicatorias.html">Dedicatorias</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="galeria.html">Galería</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <a href="contacto.html" class="nav-btn">Contratar</a>
+</nav>
+
+<div class="page">
+  <div class="page-hero">
+    <div class="page-eyebrow">Tienda oficial</div>
+    <h1 class="page-title">Lleva la <span>música</span> contigo</h1>
+  </div>
+
+  <section class="section">
+    <div class="s-eyebrow">Discos y audio</div>
+    <h2 class="s-title">Discografía <span>oficial</span></h2>
+    <div class="merch-grid">
+      <div class="m-card">
+        <div class="m-img"><span class="m-icon">🎼</span><div class="m-overlay cursor-pointer" data-item-id="vinilo-59" data-item-price="34.99" data-item-name="Vinilo 59 Aniversario">Agregar al carrito</div></div>
+        <div class="m-badge">Edición limitada</div>
+        <div class="m-name">Vinilo 59 Aniversario</div>
+        <div class="m-price">$34.99</div>
+      </div>
+      <div class="m-card">
+        <div class="m-img"><span class="m-icon">📀</span><div class="m-overlay cursor-pointer" data-item-id="cd-vol-107" data-item-price="15.00" data-item-name="CD Vol. 107 — Don Medardo Live">Agregar al carrito</div></div>
+        <div class="m-badge">Nuevo</div>
+        <div class="m-name">CD Vol. 107 — Don Medardo Live</div>
+        <div class="m-price">$15.00</div>
+      </div>
+      <div class="m-card">
+        <div class="m-img"><span class="m-icon">📀</span><div class="m-overlay cursor-pointer" data-item-id="cd-vol-106" data-item-price="12.00" data-item-name="CD Vol. 106 — La Mejor Música">Agregar al carrito</div></div>
+        <div class="m-name">CD Vol. 106 — La Mejor Música</div>
+        <div class="m-price">$12.00</div>
+      </div>
+      <div class="m-card">
+        <div class="m-img"><span class="m-icon">🎵</span><div class="m-overlay cursor-pointer" data-item-id="coleccion-5cd" data-item-price="49.99" data-item-name="Colección Completa (5 CDs)">Agregar al carrito</div></div>
+        <div class="m-name">Colección Completa (5 CDs)</div>
+        <div class="m-price">$49.99</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="s-eyebrow">Ropa y accesorios</div>
+    <h2 class="s-title">Colección <span>Players</span></h2>
+    <div class="merch-grid">
+      <!-- Los productos de Printful se inyectarán aquí mismo -->
+      <div id="printful-merch" class="d-contents">
+        <p class="text-center c-gray w-100">Cargando colección exclusiva...</p>
+      </div>
+      
+      <div class="m-card">
+        <div class="m-img"><span class="m-icon">📸</span><div class="m-overlay cursor-pointer" data-item-id="foto-firmada" data-item-price="45.00" data-item-name="Fotografía Oficial Firmada">Agregar al carrito</div></div>
+        <div class="m-badge">Firmada</div>
+        <div class="m-name">Fotografía Oficial Firmada</div>
+        <div class="m-price">$45.00</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>¿Pedidos al por mayor?</h2>
+    <p>Para distribuidores o tiendas, contáctanos directamente</p>
+    <a href="contacto.html" class="btn-gold">Contactar</a>
+  </div>
+
+  <!-- CHECKOUT FULL-SCREEN -->
+  <div id="dm-vip-checkout">
+    <div class="checkout-header">
+      <h2>Tu Carrito &amp; <span>Checkout</span></h2>
+      <button class="checkout-close" onclick="closeVipCheckout()">&times;</button>
+    </div>
+    
+    <div class="checkout-container">
+      <!-- Unified Card -->
+      <div class="checkout-unified glass glass-v2">
+        
+        <h3 class="mt-0">Productos Seleccionados</h3>
+        <div id="vip-items-list"></div>
+        <div class="checkout-subtotal-bar" id="vip-subtotal">Subtotal: $0.00</div>
+
+        <h3>Detalles de Envío</h3>
+        <p class="checkout-hint">Completa tu dirección postal para cotizar la logística oficial de Printful.</p>
+        
+        <div class="address-grid">
+          <div class="address-full-row">
+            <label class="address-label" for="dm-fullname">Nombre completo (Receptor):</label>
+            <input type="text" id="dm-fullname" class="glass" placeholder="Ej. Juan Pérez" required>
+          </div>
+          <div>
+            <label class="address-label" for="dm-address">Dirección / Casillero Postal:</label>
+            <input type="text" id="dm-address" class="glass" placeholder="Ej. Calle Principal 123, Apt 4" required>
+          </div>
+          <div>
+            <label class="address-label" for="dm-city">Ciudad:</label>
+            <input type="text" id="dm-city" class="glass" placeholder="Ej. Miami" required>
+          </div>
+          <div>
+            <label class="address-label" for="dm-state">Estado / Provincia:</label>
+            <input type="text" id="dm-state" class="glass" placeholder="Ej. FL o Pichincha" required>
+          </div>
+          <div>
+            <label class="address-label" for="dm-zip">Código Postal:</label>
+            <input type="text" id="dm-zip" class="glass" placeholder="Ej. 33101" required>
+          </div>
+          <div>
+            <label class="address-label" for="dm-country">País de Destino:</label>
+            <select id="dm-country" class="glass" title="País de destino">
+                <option value="EC">Ecuador</option>
+                <option value="US" selected>Estados Unidos</option>
+                <option value="ES">España</option>
+                <option value="CO">Colombia</option>
+                <option value="MX">México</option>
+                <option value="AR">Argentina</option>
+                <option value="CL">Chile</option>
+                <option value="PE">Perú</option>
+                <option value="CR">Costa Rica</option>
+                <option value="PA">Panamá</option>
+                <option value="DO">República Dominicana</option>
+                <option value="CA">Canadá</option>
+                <option value="GB">Reino Unido</option>
+                <option value="IT">Italia</option>
+                <option value="DE">Alemania</option>
+                <option value="FR">Francia</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="shipping-calc-box">
+            <button onclick="calculateVipTotal()" class="btn-gold btn-full" id="vip-calc-btn">Realizar el Pago</button>
+        </div>
+
+        <div id="vip-payment-box">
+          <h3 class="mt-0">Pago Seguro (Stripe)</h3>
+          <div id="vip-total-final" class="total-highlight"></div>
+          <div id="payment-element" class="stripe-el"></div>
+          <button onclick="payWithStripe()" class="btn-gold btn-full btn-stripe">Finalizar Compra Segura</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+    // ── Cargar catálogo Printful ──────────────────────────────────
+    async function syncPrintful() {
+        const container = document.getElementById('vip-merch-grid');
+        if (!container) return;
+
+        try {
+            let data;
+            try {
+                const res = await fetch('/api/sync-products');
+                if (!res.ok) throw new Error('API Sync Down');
+                data = await res.json();
+            } catch(e) {
+                console.warn('API fetch failed, falling back to static backup', e);
+                const fbRes = await fetch('/api-backup.json');
+                data = await fbRes.json();
+            }
+
+            container.innerHTML = '';
+            const products = data;
+
+            if (!Array.isArray(products) || products.length === 0) {
+                container.innerHTML = '<p class="text-center c-gray w-100">No hay productos disponibles.</p>';
+                return;
+            }
+
+            products.forEach(p => {
+                if (!p.sync_variants || p.sync_variants.length === 0) return;
+
+                const card     = document.createElement('div');
+                card.className = 'm-card dynamic reveal';
+
+                const pEscaped = encodeURIComponent(JSON.stringify(p));
+                const mainV    = p.sync_variants[0];
+
+                // Mejor imagen disponible
+                let defaultImg = null;
+                if (mainV && mainV.files) {
+                    const mock = mainV.files.find(f => f.type === 'preview');
+                    if (mock) defaultImg = mock.preview_url || mock.thumbnail_url || mock.url;
+                    if (!defaultImg) {
+                        const any = mainV.files.find(f => f.preview_url || f.thumbnail_url || f.url);
+                        if (any) defaultImg = any.preview_url || any.thumbnail_url || any.url;
+                    }
+                }
+                if (!defaultImg && mainV.product) defaultImg = mainV.product.image;
+                if (!defaultImg) defaultImg = p.sync_product.thumbnail_url;
+                if (!defaultImg) defaultImg = 'https://shared.alicelabs.pro/static/img/placeholder-product.png';
+
+                card.innerHTML = `
+                    <div class="m-img m-img-dynamic"
+                         style="position:relative;background-image:url('${defaultImg}');height:420px;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#ffffff;border-radius:15px;border:1px solid rgba(255,255,255,0.05);"
+                         data-variants="${pEscaped}" data-idx="0">
+
+                        <div class="carousel-ctrl ctrl-prev" onclick="event.stopPropagation();window.updateDynamicCard(this.parentElement,-1)">‹</div>
+                        <div class="carousel-ctrl ctrl-next" onclick="event.stopPropagation();window.updateDynamicCard(this.parentElement,1)">›</div>
+
+                        <div class="m-overlay" style="border-radius:15px;" onclick="addToVipCart('${pEscaped}','${mainV.variant_id}')">
+                            Añadir al Carrito
+                        </div>
+                    </div>
+                    <div class="m-badge m-badge-cloud">Oficial</div>
+                    <div class="m-name" style="margin-top:15px;font-weight:bold;">${p.sync_product.name}</div>
+                    <div class="m-name-variant" style="font-size:11px;color:#999;margin-top:5px;">${mainV.name}</div>
+                    <div class="m-price" style="margin-top:10px;color:var(--gold);font-size:1.2rem;">$${mainV.retail_price}</div>
+                `;
+
+                container.appendChild(card);
+                if (window.observer) window.observer.observe(card);
+            });
+
+            // Inicializar handlers de cart.js (ítems estáticos)
+            if (typeof initVipHandlers === 'function') initVipHandlers();
+
+        } catch (err) {
+            console.error('Error cargando catálogo Printful:', err);
+            container.innerHTML = '<p class="text-center c-gray w-100">Error cargando catálogo.</p>';
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', syncPrintful);
+</script>
+
+
+
+  <footer>
+    <div class="foot-container">
+      <div class="foot-col">
+        <img src="logo.png" alt="Don Medardo y Sus Players" class="foot-logo">
+        <p class="foot-desc">Llevamos la alegría de la cumbia ecuatoriana al mundo entero. Más de 50 años de tradición musical, fusionando la esencia de nuestra tierra con el ritmo inconfundible de Don Medardo Luzuriaga.</p>
+        <div class="foot-social">
+          <a href="https://www.facebook.com/donmedardoysusplayers.ml?locale=es_LA" class="fs-btn" target="_blank" rel="noopener noreferrer">FB</a>
+          <a href="https://instagram.com" class="fs-btn" target="_blank" rel="noopener noreferrer">IG</a>
+          <a href="https://open.spotify.com/artist/3FrdNjfGP8dYVSidGYRFDP" class="fs-btn" target="_blank" rel="noopener noreferrer">SP</a>
+          <a href="https://www.youtube.com/@DonMedardoYsusPlayers" class="fs-btn" target="_blank" rel="noopener noreferrer">YT</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="eventos.html">Próximos Eventos</a></li>
+          <li><a href="tienda.html">Tienda Oficial</a></li>
+          <li><a href="ai-dedicatorias.html">Dedicatorias IA</a></li>
+          <li><a href="blog.html">Blog & Noticias</a></li>
+          <li><a href="galeria.html">Galería Histórica</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Información Legal</h4>
+        <ul class="foot-links">
+          <li><a href="politicas.html#terminos">Términos y Condiciones</a></li>
+          <li><a href="politicas.html#privacidad">Política de Privacidad</a></li>
+          <li><a href="politicas.html#cookies">Política de Cookies</a></li>
+          <li><a href="politicas.html#envios">Políticas de Envío</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contrataciones</h4>
+        <ul class="foot-links">
+          <li><a href="contacto.html">Formulario de Contacto</a></li>
+          <li><a href="mailto:donmedardoysusplayers@hotmail.com">donmedardoysusplayers@hotmail.com</a></li>
+          <li><a href="tel:+593994916816">+593 99 491 6816</a></li>
+          <li><span class="foot-copy-small">Quito, Ecuador</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">© 2026 Don Medardo y Sus Players Provided by AliceLabs LLC</div>
+    </div>
+  </footer>
+<div class="mobile-nav">
+  <a href="index.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <span>Inicio</span>
+  </a>
+  <a href="eventos.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+    <span>Eventos</span>
+  </a>
+  <a href="tienda.html" class="mobile-nav-item active">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+    <span>Tienda</span>
+  </a>
+  <a href="galeria.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+    <span>Fotos</span>
+  </a>
+  <a href="contacto.html" class="mobile-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+    <span>Contacto</span>
+  </a>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

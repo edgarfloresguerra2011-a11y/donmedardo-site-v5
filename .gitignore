@@ -1,0 +1,6 @@
+node_modules
+.firebase
+api-backup.json
+.env
+push_error.txt
+functions/node_modules
